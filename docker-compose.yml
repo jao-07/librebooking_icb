@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    container_name: librebooking_app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/html:delegated
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: librebooking
+      MYSQL_USER: lb_user
+      MYSQL_PASSWORD: lb_password
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: librebooking_db
+    command: --default-authentication-plugin=mysql_native_password --skip-ssl
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: librebooking
+      MYSQL_USER: lb_user
+      MYSQL_PASSWORD: lb_password
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
