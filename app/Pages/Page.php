@@ -71,6 +71,11 @@ abstract class Page implements IPage
         $this->smarty->assign('UserName', !is_null($userSession) ? $userSession->FirstName : '');
         $this->smarty->assign('DisplayWelcome', $this->DisplayWelcome());
         $this->smarty->assign('UserId', $userSession->UserId);
+        
+        // Verifica se é o usuário padrão (visitante) para esconder certas opções
+        $isDefaultUser = $userSession->FirstName === 'Visitante';
+        $this->smarty->assign('IsDefaultUser', $isDefaultUser);
+        
         $this->smarty->assign('CanViewAdmin', $userSession->IsAdmin);
         $this->smarty->assign('CanViewGroupAdmin', $userSession->IsGroupAdmin);
         $this->smarty->assign('CanViewResourceAdmin', $userSession->IsResourceAdmin);

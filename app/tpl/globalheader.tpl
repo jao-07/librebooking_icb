@@ -151,32 +151,38 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         {if isset($LoggedIn) && $LoggedIn}
                             <li class="nav-item" id="navDashboard"><a class="nav-link link-primary"
-                                    href="{$Path}{Pages::DASHBOARD}">{translate key="Dashboard"}</a></li>
-                            <li class="nav-item dropdown" id="navMyAccountDropdown">
-                                <a href="#" class="nav-link  link-primary dropdown-toggle" role="button"
-                                    data-bs-toggle="dropdown">{translate key="MyAccount"}</a>
-                                <ul class="dropdown-menu">
-                                    <li id="navProfile"><a class="dropdown-item"
-                                            href="{$Path}{Pages::PROFILE}">{translate key="Profile"}</a></li>
-                                    <li id="navPassword"><a class="dropdown-item"
-                                            href="{$Path}{Pages::PASSWORD}">{translate key="ChangePassword"}</a></li>
-                                    <li id="navNotification">
-                                        <a class="dropdown-item"
-                                            href="{$Path}{Pages::NOTIFICATION_PREFERENCES}">{translate key="NotificationPreferences"}</a>
-                                    </li>
-                                    {if isset($ShowParticipation) && $ShowParticipation}
-                                        <li id="navInvitations">
-                                            <a class="dropdown-item"
-                                                href="{$Path}{Pages::PARTICIPATION}">{translate key="OpenInvitations"}</a>
-                                        </li>
-                                    {/if}
-                                    {if isset($CreditsEnabled) && $CreditsEnabled}
-                                        <li id="navUserCredits">
-                                            <a class="dropdown-item" href="{$Path}{Pages::CREDITS}">{translate key="Credits"}</a>
-                                        </li>
-                                    {/if}
-                                </ul>
+                                    href="{$Path}{Pages::DASHBOARD}">{translate key="Dashboard"}</a>
                             </li>
+                            {if !isset($IsDefaultUser) || !$IsDefaultUser}
+                                <li class="nav-item dropdown" id="navMyAccountDropdown">
+                                    <a href="#" class="nav-link  link-primary dropdown-toggle" role="button"
+                                        data-bs-toggle="dropdown">{translate key="MyAccount"}</a>
+                                    <ul class="dropdown-menu">
+                                        <li id="navProfile"><a class="dropdown-item"
+                                                href="{$Path}{Pages::PROFILE}">{translate key="Profile"}</a>
+                                        </li>
+                                        <li id="navPassword"><a class="dropdown-item"
+                                                href="{$Path}{Pages::PASSWORD}">{translate key="ChangePassword"}</a>
+                                        </li>
+                                        <li id="navNotification">
+                                            <a class="dropdown-item"
+                                                href="{$Path}{Pages::NOTIFICATION_PREFERENCES}">{translate key="NotificationPreferences"}
+                                            </a>
+                                        </li>
+                                        {if isset($ShowParticipation) && $ShowParticipation}
+                                            <li id="navInvitations">
+                                                <a class="dropdown-item"
+                                                    href="{$Path}{Pages::PARTICIPATION}">{translate key="OpenInvitations"}</a>
+                                            </li>
+                                        {/if}
+                                        {if isset($CreditsEnabled) && $CreditsEnabled}
+                                            <li id="navUserCredits">
+                                                <a class="dropdown-item" href="{$Path}{Pages::CREDITS}">{translate key="Credits"}</a>
+                                            </li>
+                                        {/if}
+                                    </ul>
+                                </li>
+                            {/if}
                             <li class="nav-item dropdown" id="navScheduleDropdown">
                                 <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
                                     data-bs-toggle="dropdown">{translate key="Schedule"}</a>
@@ -203,18 +209,20 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item dropdown" id="navReportsDropdown">
-                                <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
-                                    data-bs-toggle="dropdown">{translate key="Check"}</a>
-                                <ul class="dropdown-menu">
-                                    <li id="CheckResources"><a class="dropdown-item"
-                                            href="{$Path}view_resources.php">{translate key=Resources}</a>
-                                    </li>
-                                    <li id="CheckSchedules"><a class="dropdown-item"
-                                            href="{$Path}view_schedules.php">{translate key=Schedules}</a>
-                                    </li>
-                                </ul>
-                            </li>
+                            {if !isset($IsDefaultUser) || !$IsDefaultUser}
+                                <li class="nav-item dropdown" id="navReportsDropdown">
+                                    <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
+                                        data-bs-toggle="dropdown">{translate key="Check"}</a>
+                                    <ul class="dropdown-menu">
+                                        <li id="CheckResources"><a class="dropdown-item"
+                                                href="{$Path}view_resources.php">{translate key=Resources}</a>
+                                        </li>
+                                        <li id="CheckSchedules"><a class="dropdown-item"
+                                                href="{$Path}view_schedules.php">{translate key=Schedules}</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            {/if}
                             {if isset($CanViewAdmin) && $CanViewAdmin}
                                 <li class="nav-item dropdown" id="navApplicationManagementDropdown">
                                     <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
@@ -394,7 +402,7 @@
                                 </ul>
                             </li>
                         {/if}
-                        {if isset($LoggedIn) && $LoggedIn && count($AvailableLanguages) > 1}
+                        {if isset($LoggedIn) && $LoggedIn && count($AvailableLanguages) > 1 && (!isset($IsDefaultUser) || !$IsDefaultUser)}
                             <li class="nav-item dropdown" id="navLanguageDropdown">
                                 <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
                                     data-bs-toggle="dropdown" aria-label="{translate key=ChangeLanguage}"
