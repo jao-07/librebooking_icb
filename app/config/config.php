@@ -1,6 +1,6 @@
 <?php
 
-// LibreBooking configuration file edited at 2026-08-14T12:17:22+00:00
+// LibreBooking configuration file edited at 2026-08-25T17:14:28+00:00
 
 return [
     'settings' => [
@@ -11,7 +11,7 @@ return [
         'company.name' => '',
         'company.url' => '',
         'default.timezone' => 'Europe/London',
-        'default.language' => 'en_us',
+        'default.language' => 'pt_br',
         'enabled.languages' => '',
         'script.url' => 'http://localhost:8080/Web/',
         'install.password' => '235e93c3f112992a765809417d08185bd6c39115048fe9a7c9',
@@ -20,7 +20,7 @@ return [
         'inactivity.timeout' => 30,
         'home.url' => '',
         'logout.url' => '',
-        'default.homepage' => 1,
+        'default.homepage' => 2,
         'default.page.size' => 50,
         'css.extension.file' => '',
         'css.theme' => 'default',
@@ -93,7 +93,7 @@ return [
             'load.mobile.views' => true,
         ],
         'reservation' => [
-            'prevent.participation' => false,
+            'prevent.participation' => true,
             'prevent.recurrence' => false,
             'allow.guest.participation' => false,
             'allow.wait.list' => false,
@@ -103,7 +103,7 @@ return [
             'description.required' => false,
             'checkin.minutes.prior' => 5,
             'checkin.admin.only' => false,
-            'checkout.admin.only' => false,
+            'checkout.admin.only' => true,
             'reminders.enabled' => false,
             'default.start.reminder' => '',
             'default.end.reminder' => '',

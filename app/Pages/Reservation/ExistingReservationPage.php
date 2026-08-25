@@ -163,6 +163,13 @@ class ExistingReservationPage extends ReservationPage implements IExistingReserv
     {
         $readOnly = $this->GetQuerystring(QueryStringKeys::READ_ONLY) == 1;
 
+        $server = ServiceLocator::GetServer();
+        $userSession = $server->GetUserSession();
+
+        if (isset($userSession) && $userSession->FirstName === 'Visitante') {
+            $readOnly = true;
+        }
+
         if (!$readOnly && $this->IsApprovable && !$this->UpdatingBeforeApproving()) {
             return 'Reservation/approve.tpl';
         }
