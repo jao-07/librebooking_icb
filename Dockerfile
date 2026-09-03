@@ -30,4 +30,5 @@ WORKDIR /var/www/html
 COPY ./app/composer.json ./app/composer.lock* /var/www/html/
 
 # Executa o install durante a compilação da imagem
-RUN composer install --no-dev --prefer-dist --no-scripts
+RUN composer install --no-dev --prefer-dist --no-scripts --no-cache \
+    && rm -rf /root/.composer
