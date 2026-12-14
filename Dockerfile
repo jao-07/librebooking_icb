@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.4-apache
 
 # Instala bibliotecas do sistema exigidas pelas extensões (GD, Intl e LDAP)
 RUN apt-get update && apt-get install -y \
